@@ -1,0 +1,10 @@
+name: CI
+on: { push: { branches: [main] }, pull_request: { branches: [main] } }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y cmake g++ libgtest-dev
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build
+      - run: cd build && ctest --output-on-failure
